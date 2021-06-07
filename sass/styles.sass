@@ -16,9 +16,6 @@ $variables: (color-dark-background: #22262d, color-text-primary: #fff, color-tex
 
 \:root
     --default-font-size: #{$default-font-size}
-    // --color-dark-background: #22262d
-    // --color-text-primary: #fff
-    // --color-text-secondary: #adbac7
     --color-dark-background: #{map-get($variables, color-dark-background)}
     --color-text-primary: #{map-get($variables, color-text-primary)}
     --color-text-secondary: #{map-get($variables, color-text-secondary)}
@@ -35,18 +32,16 @@ body
     font-family: 'Montserrat', sans-serif
     font-size: 1rem
     font-weight: 400
-    // color: var(--color-text-secondary)
     @include var(color, color-text-secondary)
 
 *,
-*:before,
-*:after
+*::before,
+*::after
     box-sizing: border-box
     padding: 0
     margin: 0
 
 h1, h2, h3, h4, h5, h6
-    // color: var(--color-text-primary)
     @include var(color, color-text-primary)
     font-weight: 600
     line-height: 1.2
@@ -96,8 +91,8 @@ h6
     display: flex
     align-items: center
     min-height: 100vh
-    // background-color: var(--color-dark-background)
     @include var(background-color, color-dark-background)
+    padding: 50px 0
 
     &__info
         display: grid
@@ -121,13 +116,12 @@ h6
                 display: inline-block
                 opacity: 0
 
+                &:hover
+                    @include var(color, color-text-secondary)
+
                 // @for $i from 1 to 10
                 //     &:nth-child(#{$i})
                 //         animation-delay: $i * 0.25s
-
-                &:hover
-                    // color: var(--color-text-secondary)
-                    @include var(color, color-text-secondary)
 
 .info__logo
     position: relative
@@ -184,19 +178,18 @@ h6
     display: flex
     flex-wrap: wrap
     justify-content: center
+    align-items: flex-start
     gap: 20px
-
-    & > *
-        flex-basis: 100%
-        max-width: 75px
-
-        @include media(sm)
-            max-width: 100px
 
     a
         display: grid
         grid: [stack] 1fr / [stack] 1fr
         place-items: center
+        flex-basis: 100%
+        max-width: 75px
+
+        @include media(sm)
+            max-width: 100px
 
         & > *
             grid-area: stack
@@ -212,3 +205,13 @@ h6
             fill: hsl(330 20% 90%)
             width: 30%
             height: 30%
+
+@media (prefers-reduced-motion: reduce)
+    *, *::before, *::after
+        animation-delay: -1ms !important
+        animation-duration: 1ms !important
+        animation-iteration-count: 1 !important
+        background-attachment: initial !important
+        scroll-behavior: auto !important
+        transition-duration: 0s !important
+        transition-delay: 0s !important

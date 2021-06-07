@@ -16,3 +16,9 @@ titleSpans.forEach((span) => {
         span.classList.remove('animate__animated', 'animate__rubberBand', 'animate__bounceIn');
     });
 });
+
+// const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+// mediaQuery.addEventListener('change', () => {
+//     console.log(mediaQuery.media, mediaQuery.matches);
+//     // Stop JavaScript-based animations.
+// });
