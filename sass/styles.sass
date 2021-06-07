@@ -12,11 +12,20 @@ $gap: 12px
     @media (min-width: $breakpoint)
         @content
 
+$variables: (color-dark-background: #22262d, color-text-primary: #fff, color-text-secondary: #adbac7)
+
 \:root
     --default-font-size: #{$default-font-size}
-    --color-dark-background: #22262d
-    --color-text-primary: #fff
-    --color-text-secondary: #adbac7
+    // --color-dark-background: #22262d
+    // --color-text-primary: #fff
+    // --color-text-secondary: #adbac7
+    --color-dark-background: #{map-get($variables, color-dark-background)}
+    --color-text-primary: #{map-get($variables, color-text-primary)}
+    --color-text-secondary: #{map-get($variables, color-text-secondary)}
+
+@mixin var($property, $varName)
+    #{$property}: map-get($variables, $varName)
+    #{$property}: var(--#{$varName})
 
 html
     line-height: 1.15
@@ -26,7 +35,8 @@ body
     font-family: 'Montserrat', sans-serif
     font-size: 1rem
     font-weight: 400
-    color: var(--color-text-secondary)
+    // color: var(--color-text-secondary)
+    @include var(color, color-text-secondary)
 
 *,
 *:before,
@@ -36,7 +46,8 @@ body
     margin: 0
 
 h1, h2, h3, h4, h5, h6
-    color: var(--color-text-primary)
+    // color: var(--color-text-primary)
+    @include var(color, color-text-primary)
     font-weight: 600
     line-height: 1.2
 
@@ -85,7 +96,8 @@ h6
     display: flex
     align-items: center
     min-height: 100vh
-    background-color: var(--color-dark-background)
+    // background-color: var(--color-dark-background)
+    @include var(background-color, color-dark-background)
 
     &__info
         display: grid
@@ -114,7 +126,8 @@ h6
                 //         animation-delay: $i * 0.25s
 
                 &:hover
-                    color: var(--color-text-secondary)
+                    // color: var(--color-text-secondary)
+                    @include var(color, color-text-secondary)
 
 .info__logo
     position: relative
