@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" shape-rendering="geometricPrecision">
+    <style type="text/css">
+        .background { fill: #ffffff }
+        .letter { fill: #22262d }
+        <!-- @media (prefers-color-scheme: dark) {
+            .background { fill: #22262d }
+            .letter {fill: #ffffff }
+        } -->
+    </style>
+	<path class="background" d="M444.5,600h-289C70,600,0,530,0,444.5v-289C0,70,70,0,155.5,0h289C530,0,600,70,600,155.5v289 C600,530,530,600,444.5,600z"/>
+	<path class="letter" d="M333.3,0l94.3,94.3L600,266.7V400l0,0l-66.7-66.7L427.6,227.6v200h-200l105.7,105.7L400,600H266.7L94.3,427.6L0,333.3h333.3 V0z"/>
+</svg>
