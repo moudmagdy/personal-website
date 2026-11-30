@@ -172,23 +172,24 @@ h6
             clip: rect(random(150)+px, 350px, random(150)+px, 30px)
 
 .social__links
-    // display: grid
-    // grid: 25vmin / repeat(6, 25vmin)
-    // gap: 5vmin
     display: flex
     flex-wrap: wrap
     justify-content: center
     gap: 20px
+    width: 100%
     height: max-content
 
     a
         display: grid
         grid: [stack] 1fr / [stack] 1fr
         place-items: center
-        flex-basis: 100%
+        width: 75px
+        flex: 0 0 75px
         max-width: 75px
 
         @include media(sm)
+            width: 100px
+            flex-basis: 100px
             max-width: 100px
 
         & > *

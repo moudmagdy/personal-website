@@ -305,6 +305,7 @@ h6 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 20px;
+  width: 100%;
   height: -moz-max-content;
   height: max-content;
 }
@@ -312,11 +313,14 @@ h6 {
   display: grid;
   grid: [stack] 1fr/[stack] 1fr;
   place-items: center;
-  flex-basis: 100%;
+  width: 75px;
+  flex: 0 0 75px;
   max-width: 75px;
 }
 @media (min-width: 576px) {
   .social__links a {
+    width: 100px;
+    flex-basis: 100px;
     max-width: 100px;
   }
 }
